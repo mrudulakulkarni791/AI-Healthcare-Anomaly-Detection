@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Healthcare Anomaly Detection</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef2f7;
+text-align:center;
+}
+
+.container{
+width:80%;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+input{
+padding:10px;
+margin:5px;
+}
+
+button{
+padding:10px 20px;
+background:#3498db;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:10px;
+border:1px solid #ddd;
+}
+
+.result{
+font-size:22px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>AI Healthcare Anomaly Detection Platform</h1>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Enter Patient Vitals</h2>
+
+<form method="POST">
+
+<input name="pid" placeholder="Patient ID" required>
+<input name="name" placeholder="Patient Name">
+
+<input name="heart" placeholder="Heart Rate" required>
+<input name="spo2" placeholder="SpO2">
+<input name="temp" placeholder="Temperature">
+<input name="bp" placeholder="Blood Pressure">
+
+<br><br>
+
+<button type="submit">Analyze</button>
+
+</form>
+
+{% if result %}
+
+<div class="result">
+
+{{result}}
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="card">
+
+<h2>Patient History</h2>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Heart Rate</th>
+<th>SpO2</th>
+<th>Temp</th>
+<th>BP</th>
+<th>Status</th>
+</tr>
+
+{% for r in rows %}
+
+<tr>
+<td>{{r[0]}}</td>
+<td>{{r[1]}}</td>
+<td>{{r[2]}}</td>
+<td>{{r[3]}}</td>
+<td>{{r[4]}}</td>
+<td>{{r[5]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

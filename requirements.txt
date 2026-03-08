@@ -1,0 +1,6 @@
+flask
+numpy
+scikit-learn
+joblib
+psycopg2-binary
+gunicorn
